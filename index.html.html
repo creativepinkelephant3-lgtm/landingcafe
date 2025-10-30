@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Romero - Café Artesanal Colombiano</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><radialGradient id="coffee-gradient" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:%23654321;stop-opacity:0.8"/><stop offset="100%" style="stop-color:%232F1B0C;stop-opacity:1"/></radialGradient></defs><rect width="100%" height="100%" fill="url(%23coffee-gradient)"/><g opacity="0.3"><circle cx="200" cy="150" r="3" fill="%23D2B48C"/><circle cx="400" cy="250" r="2" fill="%23DEB887"/><circle cx="600" cy="180" r="2.5" fill="%23D2B48C"/><circle cx="800" cy="320" r="2" fill="%23DEB887"/><circle cx="1000" cy="200" r="3" fill="%23D2B48C"/><circle cx="300" cy="400" r="2" fill="%23DEB887"/><circle cx="700" cy="450" r="2.5" fill="%23D2B48C"/><circle cx="150" cy="500" r="2" fill="%23DEB887"/><circle cx="950" cy="480" r="3" fill="%23D2B48C"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .premium-section {
+            background: linear-gradient(135deg, #FAFAFA 0%, #F5F5F5 100%);
+        }
+        
+        .dark-section {
+            background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8B4513, #654321);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #A0522D, #8B4513);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #8B4513;
+            color: #8B4513;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #8B4513;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            border: 1px solid #F0F0F0;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-card {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #F0F0F0;
+        }
+        
+        .feature-badge {
+            background: linear-gradient(135deg, #8B4513, #654321);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .cart-count {
+            background: #E53E3E;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .coffee-bean-pattern {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="beans" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse"><ellipse cx="15" cy="15" rx="4" ry="6" fill="%23654321" opacity="0.1" transform="rotate(20 15 15)"/><ellipse cx="35" cy="30" rx="3" ry="5" fill="%238B4513" opacity="0.08" transform="rotate(-15 35 30)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23beans)"/></svg>');
+        }
+        
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="font-['Inter'] text-gray-900"><!-- Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-100">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20"><!-- Logo -->
+     <div class="flex items-center">
+      <div class="flex items-center space-x-3">
+       <div class="w-12 h-12 bg-gradient-to-br from-amber-700 to-amber-900 rounded-full flex items-center justify-center shadow-lg"><span class="text-white font-bold text-xl">☕</span>
+       </div>
+       <div><span class="font-['Playfair_Display'] text-2xl font-bold text-gray-900">Café Romero</span>
+        <div class="text-xs text-gray-500 font-medium">
+         CAFÉ ARTESANAL COLOMBIANO
+        </div>
+       </div>
+      </div>
+     </div><!-- Desktop Navigation -->
+     <nav class="hidden md:flex space-x-8"><a href="#inicio" class="text-gray-700 hover:text-amber-700 transition-colors font-medium text-sm uppercase tracking-wide">Inicio</a> <a href="#tienda" class="text-gray-700 hover:text-amber-700 transition-colors font-medium text-sm uppercase tracking-wide">Tienda</a> <a href="#historia" class="text-gray-700 hover:text-amber-700 transition-colors font-medium text-sm uppercase tracking-wide">Nuestra Historia</a> <a href="#contacto" class="text-gray-700 hover:text-amber-700 transition-colors font-medium text-sm uppercase tracking-wide">Contacto</a>
+     </nav><!-- Cart and Actions -->
+     <div class="flex items-center space-x-4">
+      <div class="relative cursor-pointer p-2 hover:bg-gray-50 rounded-lg transition-colors" onclick="toggleCart()">
+       <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0h9" />
+       </svg><span id="cart-count" class="cart-count">0</span>
+      </div><a href="https://wa.me/573001234567" target="_blank" rel="noopener noreferrer" class="p-2 hover:bg-gray-50 rounded-lg transition-colors">
+       <svg class="w-6 h-6 text-green-600" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
+       </svg></a> <!-- Mobile menu button --> <button class="md:hidden p-2 hover:bg-gray-50 rounded-lg transition-colors" onclick="toggleMobileMenu()">
+       <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div>
+    </div>
+   </div><!-- Mobile Menu -->
+   <div id="mobile-menu" class="mobile-menu fixed top-20 left-0 w-full h-full bg-white z-40 md:hidden shadow-lg">
+    <nav class="flex flex-col space-y-1 p-6"><a href="#inicio" class="text-gray-700 hover:text-amber-700 hover:bg-gray-50 transition-colors font-medium py-3 px-4 rounded-lg text-sm uppercase tracking-wide" onclick="toggleMobileMenu()">Inicio</a> <a href="#tienda" class="text-gray-700 hover:text-amber-700 hover:bg-gray-50 transition-colors font-medium py-3 px-4 rounded-lg text-sm uppercase tracking-wide" onclick="toggleMobileMenu()">Tienda</a> <a href="#historia" class="text-gray-700 hover:text-amber-700 hover:bg-gray-50 transition-colors font-medium py-3 px-4 rounded-lg text-sm uppercase tracking-wide" onclick="toggleMobileMenu()">Nuestra Historia</a> <a href="#contacto" class="text-gray-700 hover:text-amber-700 hover:bg-gray-50 transition-colors font-medium py-3 px-4 rounded-lg text-sm uppercase tracking-wide" onclick="toggleMobileMenu()">Contacto</a>
+    </nav>
+   </div>
+  </header><!-- Hero Section -->
+  <section id="inicio" class="hero-bg min-h-screen flex items-center justify-center text-center text-white relative">
+   <div class="max-w-5xl mx-auto px-4 z-10">
+    <div class="mb-6"><span class="feature-badge">CAFÉ 100% COLOMBIANO</span>
+    </div>
+    <h1 id="hero-title" class="font-['Playfair_Display'] text-5xl md:text-7xl font-bold mb-6 leading-tight">El sabor auténtico del café artesanal colombiano</h1>
+    <p id="hero-subtitle" class="text-xl md:text-2xl mb-12 font-light max-w-3xl mx-auto opacity-90">Desde la finca a tu taza</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center"><button id="cta-button" class="btn-primary text-white px-8 py-4 rounded-full text-lg font-semibold" onclick="scrollToSection('tienda')"> Comprar ahora </button> <button class="btn-secondary px-8 py-4 rounded-full text-lg font-semibold bg-transparent border-2 border-white text-white hover:bg-white hover:text-gray-900" onclick="scrollToSection('historia')"> Nuestra historia </button>
+    </div>
+   </div><!-- Floating elements -->
+   <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+    <svg class="w-6 h-6 text-white opacity-70" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+    </svg>
+   </div>
+  </section><!-- Features Bar -->
+  <section class="bg-white py-6 border-b border-gray-100">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+     <div class="flex items-center justify-center space-x-3">
+      <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+       <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+       </svg>
+      </div>
+      <div>
+       <div class="font-semibold text-gray-900">
+        Envíos Gratis
+       </div>
+       <div class="text-sm text-gray-500">
+        En compras superiores a $50.000
+       </div>
+      </div>
+     </div>
+     <div class="flex items-center justify-center space-x-3">
+      <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center">
+       <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg>
+      </div>
+      <div>
+       <div class="font-semibold text-gray-900">
+        Frescura Garantizada
+       </div>
+       <div class="text-sm text-gray-500">
+        Tostado en las últimas 48 horas
+       </div>
+      </div>
+     </div>
+     <div class="flex items-center justify-center space-x-3">
+      <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+       <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg>
+      </div>
+      <div>
+       <div class="font-semibold text-gray-900">
+        Calidad Premium
+       </div>
+       <div class="text-sm text-gray-500">
+        Certificación de origen
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Products Section -->
+  <section id="tienda" class="premium-section py-20">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+     <div class="mb-4"><span class="text-amber-700 font-semibold text-sm uppercase tracking-wide">NUESTRA SELECCIÓN</span>
+     </div>
+     <h2 id="products-title" class="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-gray-900 mb-6">Nuestros Cafés Destacados</h2>
+     <p class="text-gray-600 text-lg max-w-3xl mx-auto">Cada grano cuenta una historia. Descubre nuestra selección de cafés premium, cultivados con amor y tradición en las mejores fincas de Colombia.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Product 1 -->
+     <div class="product-card group">
+      <div class="relative overflow-hidden">
+       <div class="w-full h-64 bg-gradient-to-br from-amber-50 to-amber-100 flex items-center justify-center relative">
+        <div class="absolute inset-0 coffee-bean-pattern opacity-30"></div>
+        <div class="text-6xl text-amber-700 z-10">
+         ☕
+        </div>
+        <div class="absolute top-4 left-4"><span class="bg-amber-700 text-white px-3 py-1 rounded-full text-xs font-semibold">BESTSELLER</span>
+        </div>
+       </div>
+      </div>
+      <div class="p-6">
+       <h3 class="font-['Playfair_Display'] text-xl font-semibold text-gray-900 mb-2">Café Romero Tradicional</h3>
+       <p class="text-gray-600 mb-4 text-sm">Nuestro blend clásico con notas de chocolate y caramelo. Perfecto para comenzar el día.</p>
+       <div class="flex items-center justify-between mb-4">
+        <div><span class="text-2xl font-bold text-gray-900">$25.000</span> <span class="text-sm text-gray-500 ml-2">/ 500g</span>
+        </div>
+        <div class="flex items-center space-x-1"><span class="text-yellow-400">★★★★★</span> <span class="text-xs text-gray-500">(124)</span>
+        </div>
+       </div><button class="w-full bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-lg font-semibold transition-colors" onclick="addToCart('Café Romero Tradicional', 25000)"> Agregar al carrito </button>
+      </div>
+     </div><!-- Product 2 -->
+     <div class="product-card group">
+      <div class="relative overflow-hidden">
+       <div class="w-full h-64 bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center relative">
+        <div class="absolute inset-0 coffee-bean-pattern opacity-30"></div>
+        <div class="text-6xl text-green-700 z-10">
+         🌱
+        </div>
+        <div class="absolute top-4 left-4"><span class="bg-green-700 text-white px-3 py-1 rounded-full text-xs font-semibold">ORGÁNICO</span>
+        </div>
+       </div>
+      </div>
+      <div class="p-6">
+       <h3 class="font-['Playfair_Display'] text-xl font-semibold text-gray-900 mb-2">Café Orgánico Sierra Nevada</h3>
+       <p class="text-gray-600 mb-4 text-sm">Cultivado sin químicos, con certificación orgánica. Sabor puro y natural.</p>
+       <div class="flex items-center justify-between mb-4">
+        <div><span class="text-2xl font-bold text-gray-900">$32.000</span> <span class="text-sm text-gray-500 ml-2">/ 500g</span>
+        </div>
+        <div class="flex items-center space-x-1"><span class="text-yellow-400">★★★★★</span> <span class="text-xs text-gray-500">(89)</span>
+        </div>
+       </div><button class="w-full bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-lg font-semibold transition-colors" onclick="addToCart('Café Orgánico Sierra Nevada', 32000)"> Agregar al carrito </button>
+      </div>
+     </div><!-- Product 3 -->
+     <div class="product-card group">
+      <div class="relative overflow-hidden">
+       <div class="w-full h-64 bg-gradient-to-br from-yellow-50 to-yellow-100 flex items-center justify-center relative">
+        <div class="absolute inset-0 coffee-bean-pattern opacity-30"></div>
+        <div class="text-6xl text-yellow-700 z-10">
+         👑
+        </div>
+        <div class="absolute top-4 left-4"><span class="bg-yellow-700 text-white px-3 py-1 rounded-full text-xs font-semibold">PREMIUM</span>
+        </div>
+       </div>
+      </div>
+      <div class="p-6">
+       <h3 class="font-['Playfair_Display'] text-xl font-semibold text-gray-900 mb-2">Café de Altura Premium</h3>
+       <p class="text-gray-600 mb-4 text-sm">Cultivado a más de 1800m de altura. Sabor excepcional y complejo.</p>
+       <div class="flex items-center justify-between mb-4">
+        <div><span class="text-2xl font-bold text-gray-900">$38.000</span> <span class="text-sm text-gray-500 ml-2">/ 500g</span>
+        </div>
+        <div class="flex items-center space-x-1"><span class="text-yellow-400">★★★★★</span> <span class="text-xs text-gray-500">(156)</span>
+        </div>
+       </div><button class="w-full bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-lg font-semibold transition-colors" onclick="addToCart('Café de Altura Premium', 38000)"> Agregar al carrito </button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Categories Section -->
+  <section class="py-20 bg-white">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+     <div class="mb-4"><span class="text-amber-700 font-semibold text-sm uppercase tracking-wide">EXPLORA</span>
+     </div>
+     <h2 class="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-gray-900 mb-6">Nuestras Categorías</h2>
+     <p class="text-gray-600 text-lg max-w-2xl mx-auto">Encuentra el café perfecto para cada momento y ocasión</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8"><!-- Category 1 -->
+     <div class="category-card group cursor-pointer">
+      <div class="p-8 text-center">
+       <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-amber-200 transition-colors"><span class="text-3xl">🫘</span>
+       </div>
+       <h3 class="font-['Playfair_Display'] text-2xl font-semibold text-gray-900 mb-4">En Grano</h3>
+       <p class="text-gray-600 mb-6">Para los amantes del café recién molido. Conserva todo el aroma y sabor.</p><button class="text-amber-700 font-semibold hover:text-amber-800 transition-colors"> Ver productos → </button>
+      </div>
+     </div><!-- Category 2 -->
+     <div class="category-card group cursor-pointer">
+      <div class="p-8 text-center">
+       <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-amber-200 transition-colors"><span class="text-3xl">🥄</span>
+       </div>
+       <h3 class="font-['Playfair_Display'] text-2xl font-semibold text-gray-900 mb-4">Molido</h3>
+       <p class="text-gray-600 mb-6">Listo para preparar. Molido perfecto para tu método de preparación favorito.</p><button class="text-amber-700 font-semibold hover:text-amber-800 transition-colors"> Ver productos → </button>
+      </div>
+     </div><!-- Category 3 -->
+     <div class="category-card group cursor-pointer">
+      <div class="p-8 text-center">
+       <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-amber-200 transition-colors"><span class="text-3xl">✨</span>
+       </div>
+       <h3 class="font-['Playfair_Display'] text-2xl font-semibold text-gray-900 mb-4">Especialidades</h3>
+       <p class="text-gray-600 mb-6">Blends únicos y ediciones limitadas. Experiencias únicas para paladares exigentes.</p><button class="text-amber-700 font-semibold hover:text-amber-800 transition-colors"> Ver productos → </button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Story Section -->
+  <section id="historia" class="dark-section py-20 text-white">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+     <div>
+      <div class="mb-6"><span class="text-amber-400 font-semibold text-sm uppercase tracking-wide">NUESTRA HISTORIA</span>
+      </div>
+      <h2 class="font-['Playfair_Display'] text-4xl md:text-5xl font-bold mb-6">Tres generaciones cultivando el mejor café</h2>
+      <p class="text-gray-300 text-lg mb-8 leading-relaxed">Desde 1952, la familia Romero ha dedicado su vida al cultivo del café en las montañas del Huila. Cada grano es seleccionado a mano, tostado con maestría y empacado con el amor de tres generaciones que han perfeccionado el arte del café colombiano.</p>
+      <div class="grid grid-cols-2 gap-6 mb-8">
+       <div>
+        <div class="text-3xl font-bold text-amber-400 mb-2">
+         70+
+        </div>
+        <div class="text-sm text-gray-400">
+         Años de experiencia
+        </div>
+       </div>
+       <div>
+        <div class="text-3xl font-bold text-amber-400 mb-2">
+         1,200
+        </div>
+        <div class="text-sm text-gray-400">
+         Hectáreas cultivadas
+        </div>
+       </div>
+       <div>
+        <div class="text-3xl font-bold text-amber-400 mb-2">
+         15
+        </div>
+        <div class="text-sm text-gray-400">
+         Variedades de café
+        </div>
+       </div>
+       <div>
+        <div class="text-3xl font-bold text-amber-400 mb-2">
+         100%
+        </div>
+        <div class="text-sm text-gray-400">
+         Café de origen
+        </div>
+       </div>
+      </div><button class="btn-secondary px-8 py-3 rounded-lg font-semibold"> Conoce más sobre nosotros </button>
+     </div>
+     <div class="relative">
+      <div class="w-full h-96 bg-gradient-to-br from-amber-900 to-amber-700 rounded-2xl flex items-center justify-center relative overflow-hidden">
+       <div class="absolute inset-0 coffee-bean-pattern opacity-20"></div>
+       <div class="text-8xl text-amber-200 z-10">
+        🏔️
+       </div>
+       <div class="absolute bottom-4 left-4 right-4">
+        <div class="bg-black bg-opacity-50 rounded-lg p-4 backdrop-blur-sm">
+         <div class="text-white font-semibold">
+          Finca El Paraíso
+         </div>
+         <div class="text-amber-200 text-sm">
+          Huila, Colombia - 1,800m de altura
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Testimonials Section -->
+  <section class="premium-section py-20">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+     <div class="mb-4"><span class="text-amber-700 font-semibold text-sm uppercase tracking-wide">TESTIMONIOS</span>
+     </div>
+     <h2 class="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-gray-900 mb-6">Lo que dicen nuestros clientes</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Testimonial 1 -->
+     <div class="testimonial-card p-8">
+      <div class="flex mb-6"><span class="text-yellow-400 text-lg">★★★★★</span>
+      </div>
+      <p class="text-gray-700 mb-6 italic leading-relaxed">"El mejor café que he probado en mi vida. El sabor es increíble y la calidad excepcional. Definitivamente mi favorito para las mañanas."</p>
+      <div class="flex items-center">
+       <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center mr-4"><span class="text-gray-600 font-semibold">MG</span>
+       </div>
+       <div>
+        <div class="font-semibold text-gray-900">
+         María González
+        </div>
+        <div class="text-sm text-gray-500">
+         Cliente desde 2019
+        </div>
+       </div>
+      </div>
+     </div><!-- Testimonial 2 -->
+     <div class="testimonial-card p-8">
+      <div class="flex mb-6"><span class="text-yellow-400 text-lg">★★★★★</span>
+      </div>
+      <p class="text-gray-700 mb-6 italic leading-relaxed">"Excelente servicio y el café llega súper fresco. Las notas de chocolate son perfectas. Lo recomiendo a todos mis amigos."</p>
+      <div class="flex items-center">
+       <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center mr-4"><span class="text-gray-600 font-semibold">CR</span>
+       </div>
+       <div>
+        <div class="font-semibold text-gray-900">
+         Carlos Rodríguez
+        </div>
+        <div class="text-sm text-gray-500">
+         Cliente desde 2020
+        </div>
+       </div>
+      </div>
+     </div><!-- Testimonial 3 -->
+     <div class="testimonial-card p-8">
+      <div class="flex mb-6"><span class="text-yellow-400 text-lg">★★★★★</span>
+      </div>
+      <p class="text-gray-700 mb-6 italic leading-relaxed">"Como barista profesional, puedo decir que este café tiene una calidad excepcional. Lo uso en mi cafetería y mis clientes lo aman."</p>
+      <div class="flex items-center">
+       <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center mr-4"><span class="text-gray-600 font-semibold">AM</span>
+       </div>
+       <div>
+        <div class="font-semibold text-gray-900">
+         Ana Martínez
+        </div>
+        <div class="text-sm text-gray-500">
+         Barista profesional
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Newsletter Section -->
+  <section class="bg-gray-900 py-20 text-white">
+   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="mb-6"><span class="text-amber-400 font-semibold text-sm uppercase tracking-wide">NEWSLETTER</span>
+    </div>
+    <h2 id="newsletter-title" class="font-['Playfair_Display'] text-4xl md:text-5xl font-bold mb-6">Recibe ofertas y consejos sobre café cada semana</h2>
+    <p class="text-xl mb-12 text-gray-300 max-w-2xl mx-auto">Únete a nuestra comunidad cafetera y mantente al día con nuestras novedades, ofertas exclusivas y consejos de preparación.</p>
+    <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto" onsubmit="subscribeNewsletter(event)"><input type="email" placeholder="Tu correo electrónico" class="flex-1 px-6 py-4 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-amber-400 bg-white" required> <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors whitespace-nowrap"> Suscribirme </button>
+    </form>
+    <p class="text-sm text-gray-400 mt-4">No spam. Solo contenido de calidad sobre café. Puedes cancelar en cualquier momento.</p>
+   </div>
+  </section><!-- Footer -->
+  <footer class="bg-black text-white py-16">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12"><!-- Company Info -->
+     <div class="col-span-1 md:col-span-2">
+      <div class="flex items-center space-x-3 mb-6">
+       <div class="w-12 h-12 bg-gradient-to-br from-amber-600 to-amber-800 rounded-full flex items-center justify-center"><span class="text-white font-bold text-xl">☕</span>
+       </div>
+       <div><span class="font-['Playfair_Display'] text-2xl font-bold">Café Romero</span>
+        <div class="text-xs text-gray-400 font-medium">
+         CAFÉ ARTESANAL COLOMBIANO
+        </div>
+       </div>
+      </div>
+      <p class="text-gray-300 mb-6 leading-relaxed max-w-md">Café artesanal colombiano de la más alta calidad, cultivado con amor y tradición en las montañas de Colombia desde 1952.</p>
+      <div class="flex space-x-4"><a href="https://instagram.com/caferomero" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-full flex items-center justify-center transition-colors"> <span class="text-lg">📷</span> </a> <a href="https://wa.me/573001234567" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-full flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
+        </svg></a> <a href="https://facebook.com/caferomero" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-full flex items-center justify-center transition-colors"> <span class="text-lg">📘</span> </a>
+      </div>
+     </div><!-- Contact Info -->
+     <div>
+      <h3 class="font-semibold text-lg mb-6">Contacto</h3>
+      <div class="space-y-4 text-gray-300">
+       <div class="flex items-start space-x-3">
+        <svg class="w-5 h-5 text-amber-400 mt-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <p id="footer-address">Finca El Paraíso, Huila, Colombia</p>
+       </div>
+       <div class="flex items-center space-x-3">
+        <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+        </svg>
+        <p>+57 300 123 4567</p>
+       </div>
+       <div class="flex items-center space-x-3">
+        <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <p>info@caferomero.com</p>
+       </div>
+      </div>
+     </div><!-- Links -->
+     <div>
+      <h3 class="font-semibold text-lg mb-6">Enlaces útiles</h3>
+      <div class="space-y-3"><a href="#" class="block text-gray-300 hover:text-white transition-colors">Políticas de envío</a> <a href="#" class="block text-gray-300 hover:text-white transition-colors">Política de privacidad</a> <a href="#" class="block text-gray-300 hover:text-white transition-colors">Términos y condiciones</a> <a href="#" class="block text-gray-300 hover:text-white transition-colors">Devoluciones</a> <a href="#" class="block text-gray-300 hover:text-white transition-colors">Preguntas frecuentes</a>
+      </div>
+     </div>
+    </div>
+    <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+     <p class="text-gray-400 text-sm">© 2024 Café Romero. Todos los derechos reservados.</p>
+     <div class="flex items-center space-x-6 mt-4 md:mt-0"><span class="text-gray-400 text-sm">Métodos de pago:</span>
+      <div class="flex space-x-2">
+       <div class="w-8 h-6 bg-gray-700 rounded flex items-center justify-center"><span class="text-xs text-white">💳</span>
+       </div>
+       <div class="w-8 h-6 bg-gray-700 rounded flex items-center justify-center"><span class="text-xs text-white">💰</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </footer><!-- Cart Modal -->
+  <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+   <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-hidden">
+    <div class="p-6 border-b border-gray-100">
+     <div class="flex justify-between items-center">
+      <h3 class="font-['Playfair_Display'] text-2xl font-semibold text-gray-900">Carrito de Compras</h3><button onclick="toggleCart()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors">
+       <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+    </div>
+    <div class="p-6 max-h-96 overflow-y-auto">
+     <div id="cart-items" class="space-y-4">
+      <div class="text-center py-8">
+       <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0h9" />
+        </svg>
+       </div>
+       <p class="text-gray-500">Tu carrito está vacío</p>
+       <p class="text-sm text-gray-400 mt-2">Agrega algunos productos para comenzar</p>
+      </div>
+     </div>
+    </div>
+    <div class="p-6 border-t border-gray-100">
+     <div class="flex justify-between items-center mb-6"><span class="text-lg font-semibold text-gray-900">Total:</span> <span id="cart-total" class="text-2xl font-bold text-gray-900">$0</span>
+     </div><button class="w-full bg-gray-900 hover:bg-gray-800 text-white py-4 rounded-lg font-semibold transition-colors" onclick="checkout()"> Proceder al pago </button>
+     <p class="text-xs text-gray-500 text-center mt-3">Serás redirigido a WhatsApp para completar tu pedido</p>
+    </div>
+   </div>
+  </div>
+  <script>
+        // Configuration object for editable features
+        const defaultConfig = {
+            hero_title: "El sabor auténtico del café artesanal colombiano",
+            hero_subtitle: "Desde la finca a tu taza",
+            cta_button: "Comprar ahora",
+            products_title: "Nuestros Cafés Destacados",
+            newsletter_title: "Recibe ofertas y consejos sobre café cada semana",
+            footer_address: "Finca El Paraíso, Huila, Colombia"
+        };
+
+        // Cart functionality
+        let cart = [];
+        let cartCount = 0;
+
+        function addToCart(productName, price) {
+            const existingItem = cart.find(item => item.name === productName);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: productName, price: price, quantity: 1 });
+            }
+            cartCount++;
+            updateCartDisplay();
+            showNotification(`${productName} agregado al carrito`);
+        }
+
+        function updateCartDisplay() {
+            document.getElementById('cart-count').textContent = cartCount;
+            
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-8">
+                        <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0h9"></path>
+                            </svg>
+                        </div>
+                        <p class="text-gray-500">Tu carrito está vacío</p>
+                        <p class="text-sm text-gray-400 mt-2">Agrega algunos productos para comenzar</p>
+                    </div>
+                `;
+                cartTotal.textContent = '$0';
+                return;
+            }
+            
+            let total = 0;
+            cartItems.innerHTML = cart.map(item => {
+                total += item.price * item.quantity;
+                return `
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                        <div class="flex-1">
+                            <div class="font-semibold text-gray-900">${item.name}</div>
+                            <div class="text-sm text-gray-500">Cantidad: ${item.quantity}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-gray-900">$${(item.price * item.quantity).toLocaleString()}</div>
+                            <div class="text-sm text-gray-500">$${item.price.toLocaleString()} c/u</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            cartTotal.textContent = `$${total.toLocaleString()}`;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+        }
+
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            showNotification(`¡Gracias por suscribirte! Te enviaremos noticias a ${email}`);
+            event.target.reset();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification('Tu carrito está vacío');
+                return;
+            }
+            
+            const message = `¡Hola! Me interesa comprar los siguientes productos de Café Romero:\n\n${cart.map(item => `• ${item.name} x${item.quantity} - $${(item.price * item.quantity).toLocaleString()}`).join('\n')}\n\n*Total: $${cart.reduce((total, item) => total + (item.price * item.quantity), 0).toLocaleString()}*\n\n¿Podrían confirmarme la disponibilidad y el proceso de envío?`;
+            const whatsappUrl = `https://wa.me/573001234567?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-24 right-4 bg-green-500 text-white px-6 py-4 rounded-lg shadow-lg z-50 transition-all duration-300 max-w-sm';
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span class="font-medium">${message}</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Element SDK implementation
+        async function onConfigChange(config) {
+            document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+            document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+            document.getElementById('cta-button').textContent = config.cta_button || defaultConfig.cta_button;
+            document.getElementById('products-title').textContent = config.products_title || defaultConfig.products_title;
+            document.getElementById('newsletter-title').textContent = config.newsletter_title || defaultConfig.newsletter_title;
+            document.getElementById('footer-address').textContent = config.footer_address || defaultConfig.footer_address;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["hero_title", config.hero_title || defaultConfig.hero_title],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                ["cta_button", config.cta_button || defaultConfig.cta_button],
+                ["products_title", config.products_title || defaultConfig.products_title],
+                ["newsletter_title", config.newsletter_title || defaultConfig.newsletter_title],
+                ["footer_address", config.footer_address || defaultConfig.footer_address]
+            ]);
+        }
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuButton = event.target.closest('button');
+            
+            if (!mobileMenu.contains(event.target) && !menuButton) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9966f5d70573492b',t:'MTc2MTc4NTg2NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
